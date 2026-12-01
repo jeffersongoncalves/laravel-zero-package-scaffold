@@ -2,6 +2,12 @@
 
 All notable changes to `laravel-zero-package-scaffold` will be documented in this file.
 
+## 1.1.1 - 2026-12-01
+
+### Changed
+
+- `Scaffold::workflowDependabotAutoMerge()` now emits `gh pr merge --squash --delete-branch --match-head-commit`, matching the approved template: the Dependabot branch is deleted after the auto-merge (#13).
+
 ## 1.1.0 - 2026-11-18
 
 ### Features
