@@ -50,6 +50,7 @@ it('auto-merges only single-commit github-actions minor/patch PRs from dependabo
     expect($workflow)->toContain("github.event.pull_request.user.login == 'dependabot[bot]' && github.event.pull_request.commits == 1")
         ->and($workflow)->toContain("package-ecosystem == 'github_actions'")
         ->and($workflow)->toContain('--match-head-commit "$HEAD_SHA"')
+        ->and($workflow)->toContain('gh pr merge --squash --delete-branch')
         ->and($workflow)->not->toContain('semver-major')
         ->and($workflow)->not->toContain('github.actor');
 });
