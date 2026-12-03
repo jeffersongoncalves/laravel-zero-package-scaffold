@@ -2,6 +2,14 @@
 
 All notable changes to `laravel-zero-package-scaffold` will be documented in this file.
 
+## 1.1.2 - 2026-12-03
+
+### Fixed
+
+- The generated `update-changelog.yml` now checks out and commits to the release target branch instead of a fixed `main`, so it works on multi-branch repos (`1.x`/`2.x`/`3.x`) (#14).
+
+**Full Changelog**: https://github.com/jeffersongoncalves/laravel-zero-package-scaffold/compare/1.1.1...1.1.2
+
 ## 1.1.1 - 2026-12-01
 
 ### Changed
