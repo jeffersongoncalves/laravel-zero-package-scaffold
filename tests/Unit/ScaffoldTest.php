@@ -64,3 +64,11 @@ it('emits the remaining templates as non-empty files', function () {
         ->and(Scaffold::workflowPhpstan(['main']))->toContain('main')
         ->and(Scaffold::workflowChangelog())->not->toBeEmpty();
 });
+
+it('updates the changelog on the release target branch, not a fixed main', function () {
+    $workflow = Scaffold::workflowChangelog();
+
+    expect($workflow)->toContain('ref: ${{ github.event.release.target_commitish }}')
+        ->and($workflow)->toContain('branch: ${{ github.event.release.target_commitish }}')
+        ->and($workflow)->not->toContain('ref: main');
+});
