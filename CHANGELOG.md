@@ -2,6 +2,15 @@
 
 All notable changes to `laravel-zero-package-scaffold` will be documented in this file.
 
+## 1.1.3 - 2026-12-31
+
+### Changed
+
+- Generated workflows now pin `shivammathur/setup-php` to the 2.41.0 release. The previous commit no longer exists upstream (#17).
+- Generated workflows use `actions/checkout` v7.0.1, the current `git-auto-commit-action` v7 and `changelog-updater-action` v1.13.4 (#17).
+
+**Full Changelog**: https://github.com/jeffersongoncalves/laravel-zero-package-scaffold/compare/1.1.2...1.1.3
+
 ## 1.1.2 - 2026-12-03
 
 ### Fixed
@@ -36,4 +45,4 @@ Fix: drop unused /build/ line from scaffolded .gitignore template.
 
 ## 1.0.0 - 2026-09-08
 
-Initial release: the 12 byte-identical Scaffold templates extracted from laravel-package-cli and filament-plugin-cli, plus Namespaces reading slug casing from ~/.package/vendornamespace.json.
+Initial release: the 12 byte-identical Scaffold templates extracted from laravel-package-cli and filament-plugin-cli, plus Namespaces reading slug casing from \~/.package/vendornamespace.json.
