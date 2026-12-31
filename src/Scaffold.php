@@ -161,11 +161,11 @@ class Scaffold
           style:
             runs-on: ubuntu-latest
             steps:
-              - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+              - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
                 with:
                   ref: \${{ github.head_ref }}
               - name: Setup PHP
-                uses: shivammathur/setup-php@b604ade2a87db23f8871b7182e69ec5e75effb45 # v2
+                uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
                 with:
                   php-version: 8.4
                   coverage: none
@@ -174,7 +174,7 @@ class Scaffold
               - name: Run Pint
                 run: vendor/bin/pint
               - name: Commit changes
-                uses: stefanzweifel/git-auto-commit-action@4a55954c782fc1ea30b9056cd3e7a2b40ca8887d # v7
+                uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7
                 with:
                   commit_message: "style: fix code styling"
 
@@ -198,9 +198,9 @@ class Scaffold
           analyse:
             runs-on: ubuntu-latest
             steps:
-              - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+              - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               - name: Setup PHP
-                uses: shivammathur/setup-php@b604ade2a87db23f8871b7182e69ec5e75effb45 # v2
+                uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
                 with:
                   php-version: 8.4
                   coverage: none
@@ -245,7 +245,7 @@ class Scaffold
                   echo "date=$(git log -1 --date=short --format=%ad "refs/tags/$TAG_NAME")" >> "$GITHUB_OUTPUT"
 
               - name: Update Changelog
-                uses: stefanzweifel/changelog-updater-action@f7c43fed0c8760b25199be6eae5c28fc22830ec6 # v1.13.3
+                uses: stefanzweifel/changelog-updater-action@c3660f6019ba507bbd3328a01f623b2b3f7f46ba # v1.13.4
                 with:
                   release-date: ${{ steps.release_date.outputs.date }}
                   release-notes: ${{ github.event.release.body }}
@@ -253,7 +253,7 @@ class Scaffold
                   compare-url-target-revision: ${{ github.event.release.target_commitish }}
 
               - name: Commit updated CHANGELOG
-                uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7
+                uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7
                 with:
                   branch: ${{ github.event.release.target_commitish }}
                   commit_message: Update CHANGELOG
