@@ -165,7 +165,7 @@ class Scaffold
                 with:
                   ref: \${{ github.head_ref }}
               - name: Setup PHP
-                uses: shivammathur/setup-php@b604ade2a87db23f8871b7182e69ec5e75effb45 # v2
+                uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
                 with:
                   php-version: 8.4
                   coverage: none
@@ -200,7 +200,7 @@ class Scaffold
             steps:
               - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
               - name: Setup PHP
-                uses: shivammathur/setup-php@b604ade2a87db23f8871b7182e69ec5e75effb45 # v2
+                uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
                 with:
                   php-version: 8.4
                   coverage: none
